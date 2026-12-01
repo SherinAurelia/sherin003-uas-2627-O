@@ -9,20 +9,20 @@ class Login_C extends Controller
 
     public function penyewa()
     {
-    $this->session->set_userdata('userplg', 'penyewa');
+    $this->session->set_userdata('user_plg003', 'penyewa');
     $this->load->view('login');
     }
 
     public function CekLogin()
     {
-        if (!empty($this->session->userdata('userplg'))) {
+        if (!empty($this->session->userdata('user_plg003'))) {
         $email = $this->load->post('email');
-        $password = $this->load->post('pass');
+        $password = $this->load->post('sandi');
         $cekdata = $this->load->model('LoginPlg_M');
         $datauser = $cekdata->DataPlg($email);
         if ($datauser && password_verify($password, $datauser['sandi'])) {
             $this->session->set_userdata('EmailPlg', $email);
-            $this->session->set_userdata('NmPlg', $datauser['nm_lngkp']);
+            $this->session->set_userdata('NmPlg', $datauser['nm_lngkp003']);
             $this->session->set_flashdata('pesan', 'Login berhasil...');
             redirect('Shopping/index');
         } else {
