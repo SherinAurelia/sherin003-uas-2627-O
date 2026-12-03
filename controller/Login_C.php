@@ -17,10 +17,10 @@ class Login_C extends Controller
     {
         if (!empty($this->session->userdata('user_plg003'))) {
         $email = $this->load->post('email');
-        $password = $this->load->post('sandi');
+        $password = $this->load->post('pass');
         $cekdata = $this->load->model('LoginPlg_M');
         $datauser = $cekdata->DataPlg($email);
-        if ($datauser && password_verify($password, $datauser['sandi'])) {
+        if ($datauser && password_verify($password, $datauser['Sandi003'])) {
             $this->session->set_userdata('EmailPlg', $email);
             $this->session->set_userdata('NmPlg', $datauser['nm_lngkp003']);
             $this->session->set_flashdata('pesan', 'Login berhasil...');

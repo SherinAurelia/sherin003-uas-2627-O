@@ -25,7 +25,7 @@
           <div class="col-lg-12">
             <div class="card">
               <div class="card-body">
-                <a href="<?= base_url('Penyewa_C/create_penyewa') ?>" class="btn btn-primary">
+                <a href="<?= base_url('Penyewa_C003/create_penyewa') ?>" class="btn btn-primary">
                     <i class="fas fa-user-plus mr-2"></i>
                     Tambah Data Penyewa
                 </a>
@@ -56,9 +56,9 @@
                                 <img src="<?= base_url('img/' . $m['ft_sim_a']) ?>" style="width: 50px; height: auto;"><br>
                             </td>
                             <td>
-                                <a href="<?= base_url('Penyewa_C/edit/' . $m['user_plg003']) ?>"
+                                <a href="<?= base_url('Penyewa_C003/edit/' . $m['user_plg003']) ?>"
                                     class="btn btn-warning btn-sm">Edit</a>
-                                <a href="<?= base_url('Penyewa_C/hapus/' . $m['user_plg003']) ?>"
+                                <a href="<?= base_url('Penyewa_C003/hapus/' . $m['user_plg003']) ?>"
                                     class="btn btn-danger btn-sm"
                                     onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
                                     Hapus
