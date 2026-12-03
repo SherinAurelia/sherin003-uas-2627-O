@@ -61,7 +61,10 @@ class Penyewa_C003 extends Controller
 
         $data = [
             'user_plg003'     => $this->load->post('Username003'),
-            'Sandi003'        => $this->load->post('Sandi003'),
+            'Sandi003'        => password_hash(
+                $this->load->post('Sandi003'),
+                PASSWORD_DEFAULT
+            ),
             'Nik003'          => $this->load->post('Nik003'),
             'nm_lngkp003'     => $this->load->post('Namalngkp003'),
             'no_hp003'        => $this->load->post('Nohp003'),
@@ -139,7 +142,6 @@ class Penyewa_C003 extends Controller
 
         $data = [
             'user_plg003'     => $this->load->post('Username003'),
-            'Sandi003'        => $this->load->post('Sandi003'),
             'Nik003'          => $this->load->post('Nik003'),
             'nm_lngkp003'     => $this->load->post('Namalngkp003'),
             'no_hp003'        => $this->load->post('Nohp003'),
@@ -147,6 +149,12 @@ class Penyewa_C003 extends Controller
             'ft_ktp'          => $ft_ktp,
             'ft_sim_a'        => $ft_sim_a,
         ];
+
+    $password = $this->load->post('Sandi003');
+    if (!empty($password)) {
+        $data['Sandi003'] = password_hash($password, PASSWORD_DEFAULT);
+    }
+
     $simpan = $penyewa->UbahDtPenyewa($data);
     if ($simpan) {
         echo "<script>alert('Data penyewa berhasil diubah!');

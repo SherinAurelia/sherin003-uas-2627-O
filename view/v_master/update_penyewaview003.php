@@ -40,8 +40,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Kata Sandi (Password)</label>
-                                    <input type="password" name="Sandi003" class="form-control" placeholder="Masukan kata sandi"
-                                    value="<?= $penyewa['Sandi003']?>"required>
+                                    <input type="password" name="Sandi003" class="form-control" placeholder="Kosongkan jika tidak ingin mengubah password">
                                 </div>
                             </div>
                         </div>
